@@ -76,3 +76,59 @@
  .reveal{opacity:1;transform:none;transition:none}
  .mosaic-card img{transition:none}
 }
+
+
+/* Design refinement — motion with intent, clear hierarchy and resilient UX */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-smooth:cubic-bezier(.2,.7,.2,1);
+  --content-max:1440px;
+}
+html{scroll-behavior:smooth}
+body{overflow-x:clip}
+::selection{background:var(--green);color:var(--navy)}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.skip-link{position:fixed;z-index:100;top:12px;left:12px;padding:12px 16px;background:var(--green);color:var(--navy);font-size:13px;font-weight:800;border-radius:4px;transform:translateY(-160%);transition:transform .25s var(--ease-out)}
+.skip-link:focus{transform:translateY(0)}
+.site-header{transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.site-header.is-scrolled{box-shadow:0 12px 36px #0002;border-bottom-color:#ffffff24}
+.main-nav a{transition:color .22s ease,opacity .22s ease}
+.main-nav a[aria-current="location"]{color:var(--green)}
+.button{transition:transform .35s var(--ease-out),background .25s ease,border-color .25s ease,box-shadow .35s ease}
+.button-primary:hover,.button-dark:hover{box-shadow:0 10px 28px #00d47735}
+.plan-card{transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out),border-color .3s ease}
+.plan-card:hover{transform:translateY(-7px);box-shadow:0 22px 55px #07152d12}
+.benefit{transition:background .3s ease,transform .35s var(--ease-out)}
+.benefit:hover{background:linear-gradient(135deg,#00d47709,transparent 75%);transform:translateY(-3px)}
+.mosaic-card{border-radius:10px}
+.mosaic-card img{will-change:transform}
+.mosaic-card figcaption{pointer-events:none}
+.hero-photo-frame{border-radius:44% 44% 40% 40% / 36% 36% 46% 46%;box-shadow:0 38px 110px #0007,0 0 0 1px #00d47745,0 0 0 13px #00d4770a}
+.hero-photo{will-change:transform}
+.floating-card{border-radius:9px;box-shadow:0 18px 48px #0004}
+.whatsapp-float{transition:transform .35s var(--ease-out),box-shadow .35s ease}
+.whatsapp-float:hover{transform:translateY(-4px);box-shadow:0 14px 34px #00150e45}
+.footer a:focus-visible,.contact a:focus-visible{outline-offset:5px}
+.js-motion .reveal{opacity:0;transform:translate3d(0,30px,0)}
+.js-motion .reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+@media(min-width:1200px){
+  .hero{padding-left:max(calc((100vw - 1180px)/2),8vw);padding-right:max(calc((100vw - 1180px)/2),8vw)}
+  .section-wrap{padding-left:max(calc((100vw - 1180px)/2),8vw);padding-right:max(calc((100vw - 1180px)/2),8vw)}
+}
+@media(hover:hover) and (pointer:fine){
+  .mosaic-card:hover img{transform:scale(1.055)}
+}
+@media(max-width:650px){
+  .site-header{box-shadow:0 5px 22px #0002}
+  .main-nav{padding-top:12px;padding-bottom:22px}
+  .main-nav>a{min-height:46px;display:flex;align-items:center}
+  .main-nav .nav-client{justify-content:center}
+  .plan-card:hover,.benefit:hover{transform:none;box-shadow:none}
+  .hero-photo{animation-duration:16s}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js-motion .reveal{opacity:1;transform:none}
+  .plan-card,.benefit,.button,.whatsapp-float,.mosaic-card img{transition:none}
+}
