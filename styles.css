@@ -132,3 +132,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
   .js-motion .reveal{opacity:1;transform:none}
   .plan-card,.benefit,.button,.whatsapp-float,.mosaic-card img{transition:none}
 }
+
+/* Progressive enhancement: content stays visible when JavaScript is unavailable. */
+.reveal{opacity:1;transform:none}
+.js-motion .reveal{opacity:0;transform:translate3d(0,30px,0)}
+.js-motion .reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
