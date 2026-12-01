@@ -40,6 +40,13 @@ if (toggle && nav) {
   }, { passive: true });
 }
 
+// Prevent the fixed WhatsApp action from overlapping the final footer links on short screens.
+const whatsappAction = document.querySelector('.whatsapp-float');
+if (whatsappAction) {
+  whatsappAction.addEventListener('focus', () => whatsappAction.classList.add('is-focused'));
+  whatsappAction.addEventListener('blur', () => whatsappAction.classList.remove('is-focused'));
+}
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
